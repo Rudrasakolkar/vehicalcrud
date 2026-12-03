@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Management CRUD</title>
+    <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+
+<body>
+
+    <div class="container mt-5 mb-5">
+
+        <h2 class="text-center main-heading mb-4">
+            Vehicle Management System
+        </h2>
+
+        <!-- VEHICLE FORM -->
+
+        <div class="card shadow mb-4">
+
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Vehicle Details</h4>
+            </div>
+
+            <div class="card-body">
+
+                <form id="vehicleForm">
+
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+                            <label>Vehicle ID</label>
+                            <input type="text"
+                                class="form-control"
+                                id="vehicleId"
+                                placeholder="Enter vehicle ID"
+                                required>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label>Vehicle Name</label>
+                            <input type="text"
+                                class="form-control"
+                                id="vehicleName"
+                                placeholder="Enter vehicle name"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+                            <label>Vehicle Number</label>
+                            <input type="text"
+                                class="form-control"
+                                id="vehicleNumber"
+                                placeholder="MH24AB1234"
+                                required>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label>Vehicle Brand</label>
+                            <input type="text"
+                                class="form-control"
+                                id="vehicleBrand"
+                                placeholder="Enter brand"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+                            <label>Vehicle Price</label>
+                            <input type="number"
+                                class="form-control"
+                                id="vehiclePrice"
+                                placeholder="Enter price"
+                                min="0.01"
+                                step="0.01"
+                                required>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label>Fuel Type</label>
+
+                            <select class="form-control"
+                                id="fuelType"
+                                required>
+
+                                <option value="">Select Fuel</option>
+                                <option value="Petrol">Petrol</option>
+                                <option value="Diesel">Diesel</option>
+                                <option value="Electric">Electric</option>
+                                <option value="CNG">CNG</option>
+                                <option value="Hybrid">Hybrid</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Model Year</label>
+
+                        <input type="number"
+                            class="form-control"
+                            id="modelYear"
+                            placeholder="Enter model year"
+                            min="1900"
+                            max="2100"
+                            required>
+                    </div>
+
+                    <!-- BUTTONS -->
+
+                    <button type="submit"
+                        id="submitBtn"
+                        class="btn btn-success">
+                        Add Vehicle
+                    </button>
+
+                    <button type="button"
+                        id="cancelBtn"
+                        class="btn btn-secondary"
+                        style="display:none;">
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+
+        <!-- VEHICLE TABLE -->
+
+        <div class="card shadow">
+
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Vehicle Records</h4>
+            </div>
+
+            <div class="card-body table-responsive">
+
+                <table class="table table-bordered table-striped text-center">
+
+                    <thead class="thead-dark">
+
+                        <tr>
+                            <th>Sr.No</th>
+                            <th>Vehicle ID</th>
+                            <th>Name</th>
+                            <th>Number</th>
+                            <th>Brand</th>
+                            <th>Price</th>
+                            <th>Fuel</th>
+                            <th>Year</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="vehicleContainer">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="./assets/js/app.js"></script>
+
+</body>
+</html>
