@@ -133,14 +133,12 @@ function onVehicleAdd(eve) {
 
     };
 
-
     if (editid !== null) {
 
         let index = vehicles.findIndex((ele) => {
             return ele.id === editid;
 
         });
-
 
         if (index !== -1) {
 
@@ -155,7 +153,6 @@ function onVehicleAdd(eve) {
         cancelbtncontroller.style.display = "none";
 
     }
-
     else {
 
         vehicles.push(newVehicle);
@@ -169,7 +166,7 @@ function onVehicleAdd(eve) {
 }
 
 
-// EDIT VEHICLE
+// EDIT 
 
 
 function onEdit(id) {
@@ -200,7 +197,7 @@ function onEdit(id) {
 
 }
 
-// Delete VEHICLE
+// Delete 
 
 
 function onDelete(id) {
@@ -218,7 +215,6 @@ function onDelete(id) {
             oncancelEdit();
 
         }
-
 
         renderUI(vehicles);
         alert("Vehicle Deleted Successfully!");
