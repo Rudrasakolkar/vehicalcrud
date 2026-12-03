@@ -60,8 +60,7 @@ let editid = null;
 
 
 
-// READ FUNCTION
-// ==================================
+// READ 
 
 function renderUI(arr) {
 
@@ -84,29 +83,13 @@ function renderUI(arr) {
                 <td>${ele.modelYear}</td>
 
                 <td>
-
-                    <button onclick="onEdit('${ele.id}')"
-                        class="btn btn-primary btn-sm">
-
-                        Edit
-
-                    </button>
-
+                    <button onclick="onEdit('${ele.id}')" class="btn btn-primary btn-sm">Edit</button>
                 </td>
 
                 <td>
-
-                    <button onclick="onDelete('${ele.id}')"
-                        class="btn btn-danger btn-sm">
-
-                        Delete
-
-                    </button>
-
+                    <button onclick="onDelete('${ele.id}')" class="btn btn-danger btn-sm">Delete</button>
                 </td>
-
             </tr>
-
         `;
 
     });
@@ -115,26 +98,21 @@ function renderUI(arr) {
 
         result = `
             <tr>
-                <td colspan="10" class="text-center">
-                    No Vehicles Available!
-                </td>
+                <td colspan="10" class="text-center"> No Vehicles Available!</td>
             </tr>
         `;
 
     }
 
-
     vehiclecontroller.innerHTML = result;
 
 }
-
 
 renderUI(vehicles);
 
 
 
 // CREATE AND UPDATE
-// ==================================
 
 function onVehicleAdd(eve) {
 
@@ -159,7 +137,6 @@ function onVehicleAdd(eve) {
     if (editid !== null) {
 
         let index = vehicles.findIndex((ele) => {
-
             return ele.id === editid;
 
         });
@@ -168,7 +145,6 @@ function onVehicleAdd(eve) {
         if (index !== -1) {
 
             vehicles[index] = newVehicle;
-
             alert("Vehicle Updated Successfully!");
 
         }
@@ -183,7 +159,6 @@ function onVehicleAdd(eve) {
     else {
 
         vehicles.push(newVehicle);
-
         alert("Vehicle Added Successfully!");
 
     }
@@ -195,12 +170,11 @@ function onVehicleAdd(eve) {
 
 
 // EDIT VEHICLE
-// ==================================
+
 
 function onEdit(id) {
 
     let vehicle = vehicles.find((ele) => {
-
         return ele.id === id;
 
     });
@@ -227,7 +201,7 @@ function onEdit(id) {
 }
 
 // Delete VEHICLE
-// ==================================
+
 
 function onDelete(id) {
 
@@ -237,12 +211,10 @@ function onDelete(id) {
     if (confirmDelete) {
 
         vehicles = vehicles.filter((ele) => {
-
             return ele.id !== id;
 
         });
         if (editid === id) {
-
             oncancelEdit();
 
         }
@@ -255,9 +227,8 @@ function onDelete(id) {
 
 }
 
-// ==================================
-// cancel VEHICLE
-// ==================================
+
+// cancel 
 
 function oncancelEdit() {
 
